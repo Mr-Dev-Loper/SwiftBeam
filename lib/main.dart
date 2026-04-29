@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:system_tray/system_tray.dart';
-import 'package:device_info_plus/device_info_plus.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'providers/app_providers.dart';
@@ -66,7 +66,7 @@ class _SwiftBeamAppState extends ConsumerState<SwiftBeamApp> {
 
   Future<void> _initSystemTray() async {
     final SystemTray systemTray = SystemTray();
-    await systemTray.initTray(
+    await systemTray.initSystemTray(
       title: "SwiftBeam",
       iconPath: Platform.isWindows ? 'assets/app_icon.ico' : 'assets/app_icon.png',
     );

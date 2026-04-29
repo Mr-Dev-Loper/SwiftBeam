@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:io';
+import 'dart:convert';
+import 'dart:typed_data';
 import 'package:nsd/nsd.dart';
 import '../models/peer.dart';
 
@@ -24,8 +25,8 @@ class DiscoveryService {
       type: serviceType,
       port: port,
       txt: {
-        'id': name, // Simple ID for now
-        'isDesktop': isDesktop.toString(),
+        'id': Uint8List.fromList(utf8.encode(name)),
+        'isDesktop': Uint8List.fromList(utf8.encode(isDesktop.toString())),
       },
     ));
 
@@ -41,10 +42,11 @@ class DiscoveryService {
     for (var service in services) {
       if (service.name == _registration?.service.name) continue;
       
-      final ip = service.addresses?.first.address;
+      final ip = service.addresses?.isNotEmpty == true ? service.addresses!.first.address : null;
       if (ip == null) continue;
 
-      final isDesktop = service.txt?['isDesktop'] == 'true';
+      final isDesktopBytes = service.txt?['isDesktop'];
+      final isDesktop = isDesktopBytes != null && utf8.decode(isDesktopBytes) == 'true';
       
       _peers[service.name!] = Peer(
         id: service.name!,

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/app_providers.dart';
 import '../../models/peer.dart';
+import '../../core/transfer_service.dart';
+import '../shared/settings_dialog.dart';
 
 class MobileMain extends ConsumerStatefulWidget {
   const MobileMain({super.key});
@@ -64,7 +66,7 @@ class _MobileMainState extends ConsumerState<MobileMain> with SingleTickerProvid
                   height: 300 * _pulseController.value,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Theme.of(context).colorScheme.primary.withOpacity(1 - _pulseController.value),
+                    color: Theme.of(context).colorScheme.primary.withValues(alpha: 1 - _pulseController.value),
                   ),
                 );
               },
@@ -163,7 +165,7 @@ class _MobileProgressCard extends StatelessWidget {
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),

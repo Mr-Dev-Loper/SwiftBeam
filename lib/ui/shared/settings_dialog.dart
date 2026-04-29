@@ -55,7 +55,9 @@ class _SettingsDialogState extends ConsumerState<SettingsDialog> {
               await prefs.setString('friendly_name', newName);
               
               // Note: Ideally we should restart DiscoveryService here with new name
-              if (mounted) Navigator.pop(context);
+              if (!context.mounted) return;
+              Navigator.pop(context);
+
             }
           },
           child: const Text("Save"),

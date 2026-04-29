@@ -4,6 +4,8 @@ import 'package:desktop_drop/desktop_drop.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../providers/app_providers.dart';
 import '../../models/peer.dart';
+import '../../core/transfer_service.dart';
+import '../shared/settings_dialog.dart';
 
 class DesktopMain extends ConsumerWidget {
   const DesktopMain({super.key});
@@ -20,7 +22,7 @@ class DesktopMain extends ConsumerWidget {
           // Sidebar - History
           Container(
             width: 250,
-            color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
+            color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -174,7 +176,7 @@ class _PeerCard extends ConsumerWidget {
       ),
       child: InkWell(
         onTap: () async {
-          final result = await FilePicker.platform.pickFiles();
+          final result = await FilePicker.pickFiles();
           if (result != null) {
             final path = result.files.single.path!;
             ref.read(transferServiceProvider).sendFile(path, peer.ip, peer.port);
